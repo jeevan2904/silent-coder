@@ -1,10 +1,14 @@
-import { FC } from 'react'
+import { FC, useCallback, useState } from 'react'
 
+// Providers
 import { ToastProvider } from './providers/toast-provider'
 import { QueryProvider } from './providers/query-provider'
 
 // Hooks
 import { useToast } from './providers/toast-context'
+
+// Components
+import { WelcomeScreen } from './components/welcome-screen'
 
 const ToastExample: FC = () => {
   const { showToast } = useToast()
@@ -29,11 +33,19 @@ const ToastExample: FC = () => {
 }
 
 const App: FC = () => {
+  const [isSettingsOpen, setIsSettingsOpen] = useState<boolean>(false)
+
+  const handleOpenSettings = useCallback(() => {
+    setIsSettingsOpen(true)
+  }, [])
+
   return (
     <>
       <QueryProvider>
         <ToastProvider>
-          <ToastExample />
+          <div className="relative">
+            <WelcomeScreen onOpenSettings={handleOpenSettings} />
+          </div>
         </ToastProvider>
       </QueryProvider>
     </>
